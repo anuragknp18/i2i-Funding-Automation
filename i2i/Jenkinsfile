@@ -1,16 +1,33 @@
-pipeline{
-	agent any
-	stages {
-		stage('Checkout Code'){
-			steps{
-				git branch: 'main',
-				url: 'https://github.com/tricity-selenium/miniprojectwork.github'
-			}
-		}
-		stage('Run Tests'){
-			steps{
-				'bat mvn clean test'
-			}
-		}
-	}
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/anuragknp18/i2i-Funding-Automation.git'
+            }
+        }
+
+        stage('Build Project') {
+            steps {
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                bat 'mvn test'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit testResults: '**/target/surefire-reports/*.xml',
+                  allowEmptyResults: true
+        }
+    }
 }
