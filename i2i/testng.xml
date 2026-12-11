@@ -4,12 +4,7 @@
 
     <test name="Complete Loan Application Flow">
         <classes>
-            <class name="UserRegisteration.register"/>
-            <class name="UserRegisteration.EligibilityCheck"/>
-            <class name="UserRegisteration.PersonalDetails"/>
-            <class name="UserRegisteration.EmploymentDetails"/>
-            <class name="UserRegisteration.EducationDetails"/>
-            <class name="UserRegisteration.Documents"/>
+            <class name="FullLoanRegistrationFlow.FullLoanRegisterFlow"/>
         </classes>
     </test>
 
