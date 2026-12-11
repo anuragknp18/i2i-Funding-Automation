@@ -18,20 +18,20 @@ pipeline {
 
         stage('Build Project') {
             steps {
-                bat 'mvn clean compile'
+                bat 'cd i2i && mvn clean compile'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'mvn test'
+                bat 'cd i2i && mvn test'
             }
         }
     }
 
     post {
         always {
-            junit testResults: '**/target/surefire-reports/*.xml',
+            junit testResults: 'i2i/target/surefire-reports/*.xml',
                   allowEmptyResults: true
         }
     }
