@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="i2iFunding Automation Suite" parallel="false">
+
+    <test name="Complete Loan Application Flow">
+        <classes>
+            <class name="UserRegisteration.register"/>
+            <class name="UserRegisteration.EligibilityCheck"/>
+            <class name="UserRegisteration.PersonalDetails"/>
+            <class name="UserRegisteration.EmploymentDetails"/>
+            <class name="UserRegisteration.EducationDetails"/>
+            <class name="UserRegisteration.Documents"/>
+        </classes>
+    </test>
+
+</suite>
+
