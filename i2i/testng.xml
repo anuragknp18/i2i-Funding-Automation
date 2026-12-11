@@ -5,6 +5,7 @@
     <test name="Complete Loan Application Flow">
         <classes>
             <class name="FullLoanRegistrationFlow.FullLoanRegisterFlow"/>
+            <class name="dfgd.java"/>
         </classes>
     </test>
 
