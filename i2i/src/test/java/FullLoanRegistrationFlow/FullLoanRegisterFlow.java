@@ -356,6 +356,7 @@ public class FullLoanRegisterFlow {
 				"//app-fileinput[.//label[contains(.,'Selfie from camera live')]]//input[contains(@class,'custom-file-input')]")));
 
 		((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", selfieInput);
+		Thread.sleep(3000);
 		WebElement captureButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(
 				"//button[@type='button' and contains(@class,'button_vedio') and .//span[normalize-space()='Capture Photo']]")));
 
