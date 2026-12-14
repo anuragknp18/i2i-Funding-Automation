@@ -156,7 +156,7 @@ public class FullLoanRegisterFlow {
 		Thread.sleep(2000);
 
 		int loanAmount = java.util.concurrent.ThreadLocalRandom.current().nextInt(500, 50001);
-
+		Thread.sleep(2000);
 		driver.findElement(By.cssSelector("input[appi2inumberinput][type='number']"))
 				.sendKeys(String.valueOf(loanAmount));
 
@@ -172,7 +172,21 @@ public class FullLoanRegisterFlow {
 		driver.findElement(By.xpath("//label[contains(@class,'custom-radio') and .//span[normalize-space()='Single']]"))
 				.click();
 
-		driver.findElement(By.cssSelector("button[aria-label='Open Calendar']")).click();
+		WebElement calendar = driver.findElement(
+			    By.cssSelector("button[aria-label='Open Calendar']")
+			);
+
+			((JavascriptExecutor) driver).executeScript(
+			    "arguments[0].scrollIntoView({block:'center'});",
+			    calendar
+			);
+
+			Thread.sleep(1000);
+
+			((JavascriptExecutor) driver).executeScript(
+			    "arguments[0].click();",
+			    calendar
+			);
 
 		driver.findElement(By.xpath("//button[@class='headerlabelbtn yearlabel' and text()='2026']")).click();
 
